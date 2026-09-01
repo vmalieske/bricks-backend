@@ -6,6 +6,7 @@ import { connectDB } from './db';
 import { productRoutes } from './routes/product.routes';
 import { scrapeRoutes } from './routes/scrape.routes';
 import { uploadRoutes } from './routes/upload.routes';
+import { exportRoutes } from './routes/export.routes';
 
 await connectDB();
 
