@@ -4,7 +4,8 @@ import { mkdirSync } from 'fs';
 import { unlink } from 'fs/promises';
 import path from 'path';
 
-const UPLOAD_DIR = path.join(process.cwd(), 'uploads', 'products');
+import { UPLOAD_DIR } from '../config';
+
 mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
