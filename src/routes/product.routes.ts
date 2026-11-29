@@ -27,6 +27,14 @@ export const productRoutes = new Elysia({ prefix: '/products' })
     return { ...product.toObject(), _id: product._id.toString() };
   })
 
+  .get('/owned/count', async () => ({
+    count: await Product.countDocuments({ status: 'owned' }),
+  }))
+
+  .get('/wishlist/count', async () => ({
+    count: await Product.countDocuments({ status: 'wishlist' }),
+  }))
+
   .post('/', async ({ body }) => {
     const product = new Product(body);
     const saved = await product.save();

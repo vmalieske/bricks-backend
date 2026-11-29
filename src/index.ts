@@ -6,6 +6,8 @@ import { connectDB } from './db';
 import { productRoutes } from './routes/product.routes';
 import { scrapeRoutes } from './routes/scrape.routes';
 import { uploadRoutes } from './routes/upload.routes';
+import { exportRoutes } from './routes/export.routes';
+import { importRoutes } from './routes/import.routes';
 
 await connectDB();
 
@@ -21,6 +23,8 @@ const app = new Elysia()
   .use(productRoutes)
   .use(scrapeRoutes)
   .use(uploadRoutes)
+  .use(exportRoutes)
+  .use(importRoutes)
   .listen(process.env.PORT ?? 3000);
 
 console.log(`Backend is running on http://localhost:${app.server?.port}`);
