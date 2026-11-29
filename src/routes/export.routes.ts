@@ -5,6 +5,7 @@ import type { HydratedDocument } from 'mongoose';
 import type { IProduct } from '../models/product.types';
 
 const CSV_HEADERS = [
+  'ID',
   'Titel',
   'Produktnummer',
   'Marke',
@@ -14,16 +15,27 @@ const CSV_HEADERS = [
   'Status',
   'Zustand',
   'Kaufpreis',
+  'Kaufpreis Währung',
   'Kaufdatum',
   'Lagerort',
+  'Preis beim Hinzufügen',
+  'Preis beim Hinzufügen Währung',
   'Aktueller Preis',
+  'Aktueller Preis Währung',
   'Verfügbarkeit',
+  'Zuletzt geprüft',
   'Shop Name',
   'Shop URL',
+  'Bilder',
   'Notizen',
+  'Erstellt am',
+  'Aktualisiert am',
 ];
 
+const toIso = (date?: Date) => (date ? new Date(date).toISOString() : '');
+
 const productToCsvRow = (product: HydratedDocument<IProduct>) => [
+  product._id.toString(),
   product.title ?? '',
   product.productNumber ?? '',
   product.brand ?? '',
@@ -33,15 +45,23 @@ const productToCsvRow = (product: HydratedDocument<IProduct>) => [
   product.status ?? '',
   product.ownershipData?.condition ?? '',
   product.ownershipData?.purchasePrice?.amount ?? '',
-  product.ownershipData?.purchaseDate
-    ? new Date(product.ownershipData.purchaseDate).toLocaleDateString('de-DE')
-    : '',
+  product.ownershipData?.purchasePrice?.currency ?? '',
+  toIso(product.ownershipData?.purchaseDate),
   product.ownershipData?.location ?? '',
+  product.wishlistData?.priceAtAdding?.amount ?? '',
+  product.wishlistData?.priceAtAdding?.currency ?? '',
   product.wishlistData?.currentPrice?.amount ?? '',
+  product.wishlistData?.currentPrice?.currency ?? '',
   product.wishlistData?.availabilityStatus ?? '',
+  toIso(product.wishlistData?.lastCheckedAt),
   product.shop?.name ?? '',
   product.shop?.productUrl ?? '',
+  product.images?.length
+    ? JSON.stringify(product.images.map(({ type, url, isPrimary }) => ({ type, url, isPrimary })))
+    : '',
   product.notes ?? '',
+  toIso(product.createdAt),
+  toIso(product.updatedAt),
 ];
 
 const buildCsv = (products: HydratedDocument<IProduct>[]) => {

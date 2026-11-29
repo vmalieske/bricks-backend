@@ -22,6 +22,7 @@ const app = new Elysia()
   .use(productRoutes)
   .use(scrapeRoutes)
   .use(uploadRoutes)
+  .use(exportRoutes)
   .listen(process.env.PORT ?? 3000);
 
 console.log(`Backend is running on http://localhost:${app.server?.port}`);
