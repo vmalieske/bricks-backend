@@ -53,7 +53,7 @@ const buildCsv = (products: HydratedDocument<IProduct>[]) => {
 };
 
 const csvResponse = (csv: string, filename: string) => {
-  return new Response(csv, {
+  return new Response('\uFEFF' + csv, {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
       'Content-Disposition': `attachment; filename="${filename}"`,
